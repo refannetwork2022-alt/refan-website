@@ -7,7 +7,8 @@ import educationImg from "@/assets/programs-education.jpg";
 import healthImg from "@/assets/programs-health.jpg";
 import livelihoodImg from "@/assets/programs-livelihood.jpg";
 import heroBg from "@/assets/hero-bg.jpg";
-import aboutTeam from "@/assets/about-team.jpg";
+import aboutTeam from "@/assets/about-team.jpg";
+import { usePageMeta } from "@/lib/seo";
 
 const fallbackImages = [educationImg, healthImg, livelihoodImg, heroBg, aboutTeam];
 
@@ -18,6 +19,7 @@ const GALLERY_DEFAULTS = {
 };
 
 const Gallery = () => {
+  usePageMeta("Gallery", "Photos of ReFAN’s work with orphaned children, widows and families in Dzaleka Refugee Camp, Malawi.");
   const [items, setItems] = useState<GalleryItem[]>([]);
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const [pg, setPg] = useState(GALLERY_DEFAULTS);

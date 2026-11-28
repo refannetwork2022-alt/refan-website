@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createCustomToken, findByField, getAccessToken, getCaller, getDocument, hashPassword, serviceAccount, serviceAccountProblem, updateDocument, verifyPasswordHash } from './_lib/firebase.js';
 
-// Sub-admin sign-in. Sub-admins open their access link (#/admin-access/<token>) and enter their password.
+// Sub-admin sign-in. Sub-admins open their access link (/admin-access/<token>) and enter their password.
 // The check happens here on the server (the database no longer lets browsers read sub-admin records), and a
 // successful sign-in returns a Firebase custom token so the database rules can recognise the sub-admin.
 //   POST { token, password }            -> { customToken, profile }

@@ -7,7 +7,8 @@ import { store, DonateSettings, DEFAULT_DONATE_PAY_LINK } from "@/lib/store";
 import { toHref } from "@/lib/contactLinks";
 import { getMwkRates, toMwk } from "@/lib/exchangeRates";
 import { sendConfirmationEmail } from "@/lib/sendEmail";
-import { usePaymentOptions, PaymentMethodPicker, PaymentInstructions, MAIN_PAYMENT_ID, type PaymentOption } from "@/components/PaymentMethods";
+import { usePaymentOptions, PaymentMethodPicker, PaymentInstructions, MAIN_PAYMENT_ID, type PaymentOption } from "@/components/PaymentMethods";
+import { usePageMeta } from "@/lib/seo";
 
 const DONATE_DEFAULTS: DonateSettings = {
   pageTitle: 'Make a <span class="text-primary">Donation</span>',
@@ -37,6 +38,7 @@ const currencies = [
 const inputClass = "w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground focus:ring-2 focus:ring-ring outline-none";
 
 const Donate = () => {
+  usePageMeta("Donate", "Support orphaned children and widows in Dzaleka Refugee Camp. Donate to ReFAN, a refugee-led organization in Malawi.");
   const { toast } = useToast();
   const [d, setPageD] = useState<DonateSettings>(DONATE_DEFAULTS);
   useEffect(() => {

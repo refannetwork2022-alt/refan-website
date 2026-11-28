@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { HashRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { lazy, Suspense, useEffect } from "react";
 import { AuthProvider } from "@/hooks/useAuth";
 import AdminRoute from "@/components/AdminRoute";
@@ -52,8 +52,8 @@ const ScrollToTop = () => {
   return null;
 };
 
-// Shared links arrive as /?story=ID, /?program=N ... (apps like Facebook drop the "#/..." part),
-// so send them to the page that shows that item, which then opens it.
+// Shared links arrive as /?story=ID, /?program=N ... (they go through api/share for their link preview),
+// so send them to the page that shows that item, keeping the ?story=ID part, and that page opens it.
 const SharedLinkRedirect = () => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -64,12 +64,12 @@ const SharedLinkRedirect = () => {
     if (params.get("page") === "register") {
       params.delete("page");
       const query = params.toString();
-      window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
-      if (pathname !== "/register") navigate("/register", { replace: true });
+      if (pathname !== "/register") navigate({ pathname: "/register", search: query ? `?${query}` : "" }, { replace: true });
+      else window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
       return;
     }
     const kind = SHARED_KINDS.find((k) => getSharedId(k));
-    if (kind && pathname !== SHARED_ROUTES[kind]) navigate(SHARED_ROUTES[kind], { replace: true });
+    if (kind && pathname !== SHARED_ROUTES[kind]) navigate({ pathname: SHARED_ROUTES[kind], search: window.location.search }, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return null;
@@ -82,7 +82,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <HashRouter>
+      <BrowserRouter>
         <AuthProvider>
           <ScrollToTop />
           <SharedLinkRedirect />
@@ -106,7 +106,7 @@ const App = () => (
           </Routes>
           </Suspense>
         </AuthProvider>
-      </HashRouter>
+      </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
 );

@@ -8,7 +8,8 @@ import { WORLD_CURRENCIES, currencyName } from "@/lib/currencies";
 import { getMwkRates, fromMwk } from "@/lib/exchangeRates";
 import { sendConfirmationEmail } from "@/lib/sendEmail";
 import CountrySearch from "@/components/CountrySearch";
-import { usePaymentOptions, PaymentMethodPicker, PaymentInstructions, MAIN_PAYMENT_ID, type PaymentOption } from "@/components/PaymentMethods";
+import { usePaymentOptions, PaymentMethodPicker, PaymentInstructions, MAIN_PAYMENT_ID, type PaymentOption } from "@/components/PaymentMethods";
+import { usePageMeta } from "@/lib/seo";
 
 const WEB3FORMS_KEY = "2b77a360-efe4-4f8c-926e-a6a7a8e05895";
 
@@ -31,6 +32,7 @@ const inputClass = "w-full px-4 py-3 rounded-lg border border-input bg-backgroun
 const selectClass = inputClass;
 
 const Register = () => {
+  usePageMeta("Become a Member", "Register as a member of ReFAN, the refugee-led organization caring for orphaned children and widows in Dzaleka Refugee Camp.");
   const { toast } = useToast();
   const photoRef = useRef<HTMLInputElement>(null);
   const docRef = useRef<HTMLInputElement>(null);

@@ -3,7 +3,8 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { store, ContactPageSettings } from "@/lib/store";
+import { store, ContactPageSettings } from "@/lib/store";
+import { usePageMeta } from "@/lib/seo";
 
 const WEB3FORMS_KEY = "2b77a360-efe4-4f8c-926e-a6a7a8e05895";
 
@@ -19,6 +20,7 @@ const CONTACT_DEFAULTS: ContactPageSettings = {
 };
 
 const Contact = () => {
+  usePageMeta("Contact", "Contact ReFAN in Dzaleka Refugee Camp, Dowa District, Malawi: email, phone, WhatsApp and LinkedIn.");
   const { toast } = useToast();
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitting, setSubmitting] = useState(false);

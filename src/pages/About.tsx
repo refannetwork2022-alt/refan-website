@@ -7,7 +7,8 @@ import aboutTeam from "@/assets/about-team.jpg";
 import { store, AboutSettings } from "@/lib/store";
 import { sized } from "@/lib/imageSize";
 import ReadMore, { RichText } from "@/components/ReadMore";
-import { DEFAULT_OVERVIEW_TITLE } from "@/lib/overview";
+import { DEFAULT_OVERVIEW_TITLE } from "@/lib/overview";
+import { usePageMeta } from "@/lib/seo";
 
 const DEFAULTS: AboutSettings = {
   heroTitle: "Our Heart, Our Mission",
@@ -40,6 +41,7 @@ const DEFAULTS: AboutSettings = {
 const valueIcons = [Heart, Award, Globe, Users];
 
 const About = () => {
+  usePageMeta("About Us", "Who ReFAN is: a refugee-led, women-led organization founded in 2022 in Dzaleka Refugee Camp, Malawi, caring for orphaned children and widows. Our mission, values and board.");
   const [d, setD] = useState<AboutSettings>(DEFAULTS);
 
   useEffect(() => {

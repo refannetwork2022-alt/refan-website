@@ -4,9 +4,11 @@ import { ArrowLeft } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import { store, AboutSettings } from "@/lib/store";
 import { DEFAULT_OVERVIEW, DEFAULT_OVERVIEW_TITLE } from "@/lib/overview";
+import { usePageMeta } from "@/lib/seo";
 
 // About > Organisational Overview (edited in Admin > Page Content > About).
 const Overview = () => {
+  usePageMeta("Organisational Overview", "ReFAN’s organisational overview: who we are, what we do, our programs, values, objectives and how we work in Dzaleka Refugee Camp, Malawi.");
   const [title, setTitle] = useState(DEFAULT_OVERVIEW_TITLE);
   const [body, setBody] = useState(DEFAULT_OVERVIEW);
 

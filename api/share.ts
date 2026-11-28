@@ -99,7 +99,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const blog = one(q.blog);
 
     if (voice !== undefined && /^\d+$/.test(voice)) {
-      target = `/?voice=${voice}#/`;
+      target = `/?voice=${voice}`;
       const home = await getDoc('settings/home');
       const t = home?.testimonials?.[Number(voice)];
       if (t) {
@@ -108,7 +108,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         image = t.image || '';
       }
     } else if (story && /^[\w-]{1,100}$/.test(story)) {
-      target = `/?story=${encodeURIComponent(story)}#/stories`;
+      target = `/?story=${encodeURIComponent(story)}`;
       const s = await getDoc(`stories/${story}`);
       if (s) {
         title = stripHtml(s.title) || title;
@@ -116,7 +116,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         image = s.image || '';
       }
     } else if (announcement && /^[\w-]{1,100}$/.test(announcement)) {
-      target = `/?announcement=${encodeURIComponent(announcement)}#/stories`;
+      target = `/?announcement=${encodeURIComponent(announcement)}`;
       const a = await getDoc(`announcements/${announcement}`);
       if (a) {
         title = stripHtml(a.title) || title;
@@ -124,7 +124,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         image = a.image || '';
       }
     } else if (program !== undefined && /^\d+$/.test(program)) {
-      target = `/?program=${program}#/programs`;
+      target = `/?program=${program}`;
       const settings = await getDoc('settings/programs');
       const p = settings?.programs?.[Number(program)];
       if (p) {
@@ -133,7 +133,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         image = p.image || '';
       }
     } else if (blog && /^[\w-]{1,100}$/.test(blog)) {
-      target = `/?blog=${encodeURIComponent(blog)}#/blog`;
+      target = `/?blog=${encodeURIComponent(blog)}`;
       const b = await getDoc(`blog_posts/${blog}`);
       if (b) {
         title = stripHtml(b.title) || title;
@@ -190,8 +190,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 ${meta}
-<meta http-equiv="refresh" content="0; url=${esc(site)}/#/" />
+<meta http-equiv="refresh" content="0; url=${esc(site)}/" />
 </head>
-<body><p><a href="${esc(site)}/#/">Continue to ReFAN</a></p></body>
+<body><p><a href="${esc(site)}/">Continue to ReFAN</a></p></body>
 </html>`);
 }

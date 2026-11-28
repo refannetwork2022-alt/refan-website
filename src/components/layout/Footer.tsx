@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Mail, Phone, MapPin, Linkedin, MessageCircle } from "lucide-react";
 import NewsletterForm from "@/components/NewsletterForm";
 import { store, FooterSettings } from "@/lib/store";
@@ -26,6 +26,7 @@ const emailWithBreak = (email: string) => {
 
 const Footer = () => {
   const [info, setInfo] = useState<FooterSettings>(DEFAULTS);
+  const navigate = useNavigate();
 
   useEffect(() => {
     store.getFooterSettings().then((data) => {
@@ -115,7 +116,7 @@ const Footer = () => {
               sessionStorage.setItem(key, JSON.stringify(taps));
               if (taps.length >= 5) {
                 sessionStorage.removeItem(key);
-                window.location.hash = '/admin-login';
+                navigate('/admin-login');
               }
             }}
           >2026</span> ReFAN. All rights reserved.</p>

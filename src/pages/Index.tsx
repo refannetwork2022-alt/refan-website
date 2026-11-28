@@ -13,7 +13,8 @@ import { store, Announcement, HeroSettings, HomeSettings, GalleryItem } from "@/
 const heroBg = "/holi.jpg";
 import educationImg from "@/assets/programs-education.jpg";
 import healthImg from "@/assets/programs-health.jpg";
-import livelihoodImg from "@/assets/programs-livelihood.jpg";
+import livelihoodImg from "@/assets/programs-livelihood.jpg";
+import { usePageMeta } from "@/lib/seo";
 
 
 const STATS_DEFAULTS = [
@@ -163,6 +164,7 @@ const stripHtml = (html: string) => {
 };
 
 const Index = () => {
+  usePageMeta("", "ReFAN is a refugee-led organization in Dzaleka Refugee Camp, Malawi, giving orphaned children and widows holistic continuity of care: education, bereavement support and community resilience.");
   const navigate = useNavigate();
   const [homeLoaded, setHomeLoaded] = useState(false);
   const [highlightVoice, setHighlightVoice] = useState<number | null>(null);
@@ -212,7 +214,7 @@ const Index = () => {
     if (id === null) return;
     const idx = Number(id);
     // Not on the home page (only the newest are): Stories > Voices shows it.
-    if (!isOnHomePage(idx, home.testimonials.length)) { navigate("/stories?tab=voices", { replace: true }); return; }
+    if (!isOnHomePage(idx, home.testimonials.length)) { navigate({ pathname: "/stories", search: `?tab=voices&voice=${idx}` }, { replace: true }); return; }
     clearSharedId();
     const el = document.getElementById(`voice-${idx}`);
     if (!el) return;

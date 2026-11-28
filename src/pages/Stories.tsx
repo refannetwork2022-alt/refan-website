@@ -8,7 +8,8 @@ import ShareButtons from "@/components/ShareButtons";
 import { sized } from "@/lib/imageSize";
 import { buildShareUrl, getSharedId, clearSharedId } from "@/lib/share";
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
+import { useToast } from "@/hooks/use-toast";
+import { usePageMeta } from "@/lib/seo";
 
 const getEmbedUrl = (url: string): string | null => {
   if (!url) return null;
@@ -34,6 +35,7 @@ const stripHtml = (html: string) => {
 };
 
 const Stories = () => {
+  usePageMeta("Stories & Voices", "Stories, announcements and voices from orphaned children, widows and volunteers supported by ReFAN in Dzaleka Refugee Camp, Malawi.");
   const { toast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
   // A shared testimonial that isn't on the home page (?voice=N) is shown here, under Voices.

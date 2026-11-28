@@ -10,7 +10,8 @@ import { useToast } from "@/hooks/use-toast";
 import educationImg from "@/assets/programs-education.jpg";
 import healthImg from "@/assets/programs-health.jpg";
 import livelihoodImg from "@/assets/programs-livelihood.jpg";
-import { store, ProgramsSettings } from "@/lib/store";
+import { store, ProgramsSettings } from "@/lib/store";
+import { usePageMeta } from "@/lib/seo";
 
 const defaultImages = [educationImg, healthImg, livelihoodImg];
 const icons = [BookOpen, Users, Heart];
@@ -30,6 +31,7 @@ type Program = ProgramsSettings['programs'][number];
 const stripHtml = (html: string) => html.replace(/<[^>]*>/g, '');
 
 const Programs = () => {
+  usePageMeta("Our Programs", "ReFAN programs in Dzaleka Refugee Camp: education support for orphaned children, empowerment of widows, bereavement and psychosocial support.");
   const { toast } = useToast();
   const [d, setD] = useState<ProgramsSettings>(DEFAULTS);
   const [selected, setSelected] = useState<(Program & { index: number }) | null>(null);

@@ -1,6 +1,6 @@
 // Share links for single stories, announcements, programs, blog posts and "Voices" testimonials.
-// The id goes in the query string (before the #) because Facebook and other apps drop the "#/..." part
-// of HashRouter URLs; SharedLinkRedirect in App.tsx routes such links to the right page, which opens the item.
+// Shared links are /?story=ID (the site root, so api/share can give them their own link preview);
+// SharedLinkRedirect in App.tsx then shows the right page, which opens the item.
 
 export type SharedKind = "story" | "announcement" | "program" | "voice" | "blog";
 
@@ -21,7 +21,7 @@ export const SHARED_KINDS = Object.keys(SHARED_ROUTES) as SharedKind[];
 // co. don't keep showing an old cached preview (like the ReFAN logo) for a link they saw before.
 export const buildShareUrl = (kind: SharedKind, id: string, version?: string): string => {
   const p = version ? `&p=${shortHash(version)}` : "";
-  return `${window.location.origin}/?${kind}=${encodeURIComponent(id)}${p}#${SHARED_ROUTES[kind]}`;
+  return `${window.location.origin}/?${kind}=${encodeURIComponent(id)}${p}`;
 };
 
 const shortHash = (text: string): string => {
@@ -41,7 +41,7 @@ export const clearSharedId = () => {
   if (!changed) return;
   params.delete("p"); // preview code from buildShareUrl
   const query = params.toString();
-  window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
 };
 
 export const copyText = async (text: string): Promise<boolean> => {

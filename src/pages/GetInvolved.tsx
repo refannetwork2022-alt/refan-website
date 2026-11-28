@@ -7,7 +7,8 @@ import { Heart, Users, Handshake, ArrowRight, UserPlus, CreditCard, CheckCircle 
 import { useToast } from "@/hooks/use-toast";
 import { store, GetInvolvedSettings } from "@/lib/store";
 import { usePaymentOptions, PaymentMethodPicker, PaymentInstructions, MAIN_PAYMENT_ID, type PaymentOption } from "@/components/PaymentMethods";
-import CountrySearch from "@/components/CountrySearch";
+import CountrySearch from "@/components/CountrySearch";
+import { usePageMeta } from "@/lib/seo";
 
 const waysDefault = [
   { title: "Donate", desc: "Help fund education, community resilience, and bereavement support for orphans and widows in Dzaleka.", cta: "Donate Now" },
@@ -27,6 +28,7 @@ const GI_DEFAULTS: GetInvolvedSettings = {
 const inputClass = "w-full px-4 py-3 rounded-lg border border-input bg-background focus:ring-2 focus:ring-ring outline-none";
 
 const GetInvolved = () => {
+  usePageMeta("Get Involved", "Volunteer, sponsor a child or become a member of ReFAN and help orphaned children and widows in Dzaleka Refugee Camp, Malawi.");
   const { toast } = useToast();
   const [gd, setGd] = useState<GetInvolvedSettings>(GI_DEFAULTS);
   useEffect(() => {

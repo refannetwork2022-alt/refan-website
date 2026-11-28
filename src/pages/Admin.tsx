@@ -2352,7 +2352,7 @@ const Admin = () => {
           };
 
           const copyLink = (sa: SubAdmin) => {
-            const link = `${window.location.origin}${window.location.pathname}#/admin-access/${sa.token}`;
+            const link = `${window.location.origin}/admin-access/${sa.token}`;
             navigator.clipboard.writeText(link);
             toast({ title: "Link copied!" });
           };
@@ -2503,7 +2503,7 @@ const Admin = () => {
                         <div className="mt-3 pt-3 border-t border-border">
                           {sa.token && (freshPasswords[sa.id] || sa.password) ? (() => {
                             const shownPassword = freshPasswords[sa.id] || sa.password || '';
-                            const link = `${window.location.origin}${window.location.pathname}#/admin-access/${sa.token}`;
+                            const link = `${window.location.origin}/admin-access/${sa.token}`;
                             const msg = `Hi ${sa.name},\n\nYou have been given access to the ReFAN admin dashboard.\n\nLink: ${link}\nPassword: ${shownPassword}\n\nClick the link and enter your password to sign in.`;
                             return (
                               <div className="space-y-3">
@@ -2533,7 +2533,7 @@ const Admin = () => {
                             <div className="space-y-2">
                               <div className="flex items-center gap-2">
                                 <span className="text-xs font-semibold text-muted-foreground">Link:</span>
-                                <span className="text-xs text-muted-foreground break-all flex-1">{`${window.location.origin}${window.location.pathname}#/admin-access/${sa.token}`}</span>
+                                <span className="text-xs text-muted-foreground break-all flex-1">{`${window.location.origin}/admin-access/${sa.token}`}</span>
                                 <Button size="sm" variant="ghost" className="h-6 px-2 text-xs shrink-0" onClick={() => copyLink(sa)}><Copy className="h-3 w-3" /> Copy</Button>
                               </div>
                               <p className="text-xs text-muted-foreground">The password is kept secret and can't be shown again. If {sa.name} forgot it, create a new one.</p>

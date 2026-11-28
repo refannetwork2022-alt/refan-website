@@ -5,7 +5,8 @@ import { Calendar, User, X, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ShareButtons from "@/components/ShareButtons";
 import { sized } from "@/lib/imageSize";
-import { buildShareUrl, getSharedId, clearSharedId } from "@/lib/share";
+import { buildShareUrl, getSharedId, clearSharedId } from "@/lib/share";
+import { usePageMeta } from "@/lib/seo";
 
 const getEmbedUrl = (url: string): string | null => {
   if (!url) return null;
@@ -86,6 +87,7 @@ const BLOG_DEFAULTS = {
 };
 
 const Blog = () => {
+  usePageMeta("Blog & News", "News and articles from ReFAN, a refugee-led organization supporting orphaned children and widows in Dzaleka Refugee Camp, Malawi.");
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [selected, setSelected] = useState<BlogPost | null>(null);
 
@@ -96,7 +98,7 @@ const Blog = () => {
     if (!selected) return;
     const params = new URLSearchParams(window.location.search);
     params.set("blog", selected.id);
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}?${params.toString()}`);
     return () => clearSharedId();
   }, [selected]);
   const [pg, setPg] = useState(BLOG_DEFAULTS);
