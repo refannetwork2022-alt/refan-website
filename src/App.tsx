@@ -8,15 +8,6 @@ import { AuthProvider } from "@/hooks/useAuth";
 import AdminRoute from "@/components/AdminRoute";
 import { SHARED_KINDS, SHARED_ROUTES, getSharedId } from "@/lib/share";
 import Index from "./pages/Index";
-import About from "./pages/About";
-import Overview from "./pages/Overview";
-import Programs from "./pages/Programs";
-import Stories from "./pages/Stories";
-import Gallery from "./pages/Gallery";
-import Blog from "./pages/Blog";
-import Donate from "./pages/Donate";
-import GetInvolved from "./pages/GetInvolved";
-import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 // Big pages most visitors never open: downloaded only when someone goes there, so the site opens faster on phones.
@@ -39,6 +30,39 @@ const Admin = lazyPage(() => import("./pages/Admin"));
 const AdminLogin = lazyPage(() => import("./pages/AdminLogin"));
 const Register = lazyPage(() => import("./pages/Register"));
 const SubAdminAccess = lazyPage(() => import("./pages/SubAdminAccess"));
+
+// Visitor pages: the home page opens without them, then they download quietly in the background (below), so moving
+// to them from the menu is still instant.
+const publicPages = {
+  About: () => import("./pages/About"),
+  Overview: () => import("./pages/Overview"),
+  Programs: () => import("./pages/Programs"),
+  Stories: () => import("./pages/Stories"),
+  Gallery: () => import("./pages/Gallery"),
+  Blog: () => import("./pages/Blog"),
+  Donate: () => import("./pages/Donate"),
+  GetInvolved: () => import("./pages/GetInvolved"),
+  Contact: () => import("./pages/Contact"),
+};
+const About = lazyPage(publicPages.About);
+const Overview = lazyPage(publicPages.Overview);
+const Programs = lazyPage(publicPages.Programs);
+const Stories = lazyPage(publicPages.Stories);
+const Gallery = lazyPage(publicPages.Gallery);
+const Blog = lazyPage(publicPages.Blog);
+const Donate = lazyPage(publicPages.Donate);
+const GetInvolved = lazyPage(publicPages.GetInvolved);
+const Contact = lazyPage(publicPages.Contact);
+
+const PrefetchPublicPages = () => {
+  useEffect(() => {
+    const start = () => Object.values(publicPages).forEach((load) => load().catch(() => { /* fetched again on visit */ }));
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
+    const timer = window.setTimeout(() => (idle ? idle(start) : start()), 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return null;
+};
 
 const PageLoading = () => (
   <div className="min-h-screen flex items-center justify-center">
@@ -86,6 +110,7 @@ const App = () => (
         <AuthProvider>
           <ScrollToTop />
           <SharedLinkRedirect />
+          <PrefetchPublicPages />
           <Suspense fallback={<PageLoading />}>
           <Routes>
             <Route path="/" element={<Index />} />
