@@ -267,7 +267,7 @@ const Index = () => {
           </div>
           {/* Main content - pinned to left */}
           <div className="absolute z-10 top-[7rem] sm:top-36 lg:top-40 left-6 lg:left-10 max-w-xl flex flex-col gap-3">
-            <span className="inline-flex items-center gap-2 w-fit px-3 py-1 rounded-full bg-primary/20 backdrop-blur-md text-primary font-bold text-xs uppercase tracking-widest border border-primary/30">
+            <span className="inline-flex items-center gap-2 w-fit px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-primary-on-dark font-bold text-xs uppercase tracking-widest border border-primary/40">
               Refugee-Led Initiative
             </span>
             <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight" dangerouslySetInnerHTML={{ __html: hero.title }} />
@@ -398,7 +398,7 @@ const Index = () => {
       {/* Values - blue section */}
       <section className="container py-12">
         <div className="bg-secondary rounded-3xl p-10 lg:p-20 text-white">
-          <h2 className="font-heading text-3xl font-extrabold mb-12 text-center">Why <span className="text-primary">ReFA</span><span className="text-white">N</span>?</h2>
+          <h2 className="font-heading text-3xl font-extrabold mb-12 text-center">Why <span className="text-primary-on-dark">ReFA</span><span className="text-white">N</span>?</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {home.values.map((v, i) => {
               const Icon = [Target, Globe, Shield][i % 3];

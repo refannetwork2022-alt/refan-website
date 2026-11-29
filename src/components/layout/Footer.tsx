@@ -14,7 +14,7 @@ const DEFAULTS: FooterSettings = {
   description: "Resilient Foundation Assistance Network (ReFAN) is a refugee-led NGO based in Dzaleka, Malawi, dedicated to the continuity of care for the most vulnerable.",
 };
 
-const headingClass = "font-heading font-bold text-xs uppercase tracking-[0.15em] mb-4 text-primary";
+const headingClass = "font-heading font-bold text-xs uppercase tracking-[0.15em] mb-4 text-primary-on-dark";
 const linkClass = "text-white/60 hover:text-white transition-colors";
 const socialClass = "w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/70 hover:bg-primary hover:border-primary hover:text-white transition-colors";
 

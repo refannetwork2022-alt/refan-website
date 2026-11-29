@@ -230,3 +230,6 @@ input, textarea, [contenteditable] {
 /* Leader quotes on About: quote marks around the (formatted) quote */
 .quote-marks > p:first-child::before { content: "\201C"; }
 .quote-marks > p:last-child::after { content: "\201D"; }
+
+/* Brand orange on navy/blue backgrounds: lighter than --primary so it stays readable (WCAG AA). */
+.text-primary-on-dark { color: hsl(28 90% 62%); }
