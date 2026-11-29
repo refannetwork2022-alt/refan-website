@@ -24,7 +24,7 @@ const Navbar = () => {
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-border">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 shrink-0">
-          <img src="/logo.png" alt="ReFAN" className="h-12 w-12 rounded-md" />
+          <img src="/logo.png" alt="ReFAN" width="48" height="48" className="h-12 w-12 rounded-md object-contain" />
           <span className="font-heading text-xl font-extrabold tracking-tight">
             <span className="text-primary">ReFA</span><span className="text-foreground">N</span>
           </span>

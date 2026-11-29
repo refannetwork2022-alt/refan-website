@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { moveImages } from './_lib/imageMoves.js';
+import { sized } from './_lib/imageSize.js';
 
 // Link previews for shared items: /?voice=3, /?story=ID, /?announcement=ID, /?program=1, /?blog=ID (and /share?...).
 // WhatsApp, Facebook, LinkedIn... don't run the site's JavaScript, so they only see index.html's generic
@@ -71,6 +72,26 @@ const previewImage = (url: string): string =>
   /res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(url)
     ? url.replace(/\/image\/upload\/(?:(?:[a-z]{1,3}_[^/,]+,?)+\/)?/, '/image/upload/f_jpg,q_auto,w_1200,c_limit/')
     : url;
+
+// Home page: the settings its first screen needs (hero, top message, texts, maintenance) go into the page as
+// window.__REFAN_BOOT__ (read by src/lib/boot.ts), and the hero photo starts downloading at once. A slow database
+// never holds the page up: after 1.5 s the page goes out without them and loads them itself, as before.
+async function homeBoot(): Promise<{ script: string; preload: string }> {
+  const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500));
+  const data = await Promise.race([
+    Promise.all([getDoc('settings/home'), getDoc('settings/hero'), getDoc('settings/site')]),
+    timeout,
+  ]).catch(() => null);
+  if (!data) return { script: '', preload: '' };
+  const [home, hero, site] = data;
+  const boot = moveImages({ home: home || undefined, hero: hero || undefined, site: site || undefined });
+  const json = JSON.stringify(boot).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  const heroImage = sized(String(boot.hero?.heroImage || '/holi.jpg'), 1600);
+  return {
+    script: `<script>window.__REFAN_BOOT__=${json};</script>`,
+    preload: `<link rel="preload" as="image" href="${esc(heroImage)}" fetchpriority="high" />`,
+  };
+}
 
 const shorten = (text: string, max = 200) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
 
@@ -165,17 +186,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${esc(image)}" />`;
 
+  const isHome = target === '/';
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  // index.html points at this deployment's script files, so it must not be cached across deployments.
-  res.setHeader('Cache-Control', 'no-cache');
+  // index.html points at this deployment's script files; Vercel's CDN cache is per deployment, so the home page
+  // can be kept for a minute (and refreshed in the background) without ever pointing at old files.
+  res.setHeader('Cache-Control', isHome ? 'public, max-age=0, s-maxage=60, stale-while-revalidate=600' : 'no-cache');
 
   try {
-    const page = await fetch(`${site}/index.html`);
+    const [page, boot] = await Promise.all([
+      fetch(`${site}/index.html`),
+      isHome ? homeBoot() : Promise.resolve({ script: '', preload: '' }),
+    ]);
     if (!page.ok) throw new Error(`index.html ${page.status}`);
     const html = (await page.text())
       .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
       .replace(/<meta\s+(name|property)="(description|og:[^"]+|twitter:[^"]+)"[^>]*>\s*/gi, '')
       .replace(/<\/head>/i, `    ${meta}
+    ${boot.preload}
+    ${boot.script}
   </head>`);
     res.status(200).send(html);
     return;

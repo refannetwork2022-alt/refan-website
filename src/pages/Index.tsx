@@ -15,6 +15,7 @@ import educationImg from "@/assets/programs-education.jpg";
 import healthImg from "@/assets/programs-health.jpg";
 import livelihoodImg from "@/assets/programs-livelihood.jpg";
 import { usePageMeta } from "@/lib/seo";
+import { BOOT } from "@/lib/boot";
 
 
 const STATS_DEFAULTS = [
@@ -163,6 +164,22 @@ const stripHtml = (html: string) => {
   return doc.body.textContent || '';
 };
 
+// Impact numbers from the saved home settings (falls back to the defaults per stat).
+const statsFrom = (data: Partial<HomeSettings>) => {
+  const savedStats = data.impactStats || [];
+  return STATS_DEFAULTS.map((def, i) => {
+    const s = savedStats[i];
+    if (!s) return def;
+    return {
+      ...def,
+      label: s.label || def.label,
+      suffix: s.suffix ?? def.suffix,
+      number: Number(s.number) > 0 ? Number(s.number) : def.number,
+      icon: STATS_ICONS[i % STATS_ICONS.length],
+    };
+  });
+};
+
 const Index = () => {
   usePageMeta("", "ReFAN is a refugee-led organization in Dzaleka Refugee Camp, Malawi, giving orphaned children and widows holistic continuity of care: education, bereavement support and community resilience.");
   const navigate = useNavigate();
@@ -170,9 +187,9 @@ const Index = () => {
   const [highlightVoice, setHighlightVoice] = useState<number | null>(null);
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
-  const [hero, setHero] = useState<HeroSettings>(HERO_DEFAULTS);
-  const [home, setHome] = useState<HomeSettings>(HOME_DEFAULTS);
-  const [stats, setStats] = useState(STATS_DEFAULTS);
+  const [hero, setHero] = useState<HeroSettings>(() => ({ ...HERO_DEFAULTS, ...(BOOT.hero || {}) }));
+  const [home, setHome] = useState<HomeSettings>(() => ({ ...HOME_DEFAULTS, ...(BOOT.home || {}) }));
+  const [stats, setStats] = useState(() => (BOOT.home ? statsFrom(BOOT.home) : STATS_DEFAULTS));
   const [galleryPreview, setGalleryPreview] = useState<GalleryItem[]>([]);
 
   useEffect(() => {
@@ -185,18 +202,7 @@ const Index = () => {
     store.getPageSettings<HomeSettings>("home").then((data) => {
       if (data) {
         setHome({ ...HOME_DEFAULTS, ...data });
-        const savedStats = data.impactStats || [];
-        setStats(STATS_DEFAULTS.map((def, i) => {
-          const s = savedStats[i];
-          if (!s) return def;
-          return {
-            ...def,
-            label: s.label || def.label,
-            suffix: s.suffix ?? def.suffix,
-            number: Number(s.number) > 0 ? Number(s.number) : def.number,
-            icon: STATS_ICONS[i % STATS_ICONS.length],
-          };
-        }));
+        setStats(statsFrom(data));
       }
       setHomeLoaded(true);
     });
@@ -252,7 +258,7 @@ const Index = () => {
       <section className="container py-8">
         <div className="relative rounded-2xl overflow-hidden min-h-[600px] shadow-elevated">
           <div className="absolute inset-0">
-            <img src={sized(hero.heroImage, 1600)} alt="ReFAN Community" className="w-full h-full object-cover" />
+            <img src={sized(hero.heroImage, 1600)} fetchPriority="high" decoding="async" alt="ReFAN Community" className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/60" />
           </div>
           {/* Tagline - full width horizontal across the top */}
@@ -325,7 +331,7 @@ const Index = () => {
             <Link to="/donate"><Heart className="h-5 w-5" /> Donate Now</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="btn-hover font-bold px-8">
-            <Link to="/stories">Read More <ArrowRight className="h-5 w-5" /></Link>
+            <Link to="/stories">Read more stories <ArrowRight className="h-5 w-5" /></Link>
           </Button>
         </div>
       </section>

@@ -10,6 +10,7 @@
     { "src": "/", "has": [{ "type": "query", "key": "program" }], "dest": "/api/share" },
     { "src": "/", "has": [{ "type": "query", "key": "blog" }], "dest": "/api/share" },
     { "src": "/share", "dest": "/api/share" },
+    { "src": "/", "dest": "/api/share" },
     { "src": "/robots.txt", "dest": "/api/seo?file=robots" },
     { "src": "/sitemap.xml", "dest": "/api/seo?file=sitemap" },
     { "handle": "filesystem" },

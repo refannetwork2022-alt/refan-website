@@ -6,6 +6,7 @@ import { store, SiteSettings } from "@/lib/store";
 import { auth } from "@/integrations/firebase/client";
 import { onAuthStateChanged } from "firebase/auth";
 import MaintenancePage from "@/components/MaintenancePage";
+import { BOOT } from "@/lib/boot";
 
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
@@ -29,7 +30,7 @@ const ScrollToTop = () => {
 // Site settings (maintenance mode) are read once per visit and remembered on the phone, so pages show straight away
 // instead of a white screen while the database answers (that wait happened on every page change).
 const SETTINGS_KEY = "refan_site_settings";
-let cachedSettings: SiteSettings | null = (() => {
+let cachedSettings: SiteSettings | null = BOOT.site || (() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null"); } catch { return null; }
 })();
 let settingsRequest: Promise<SiteSettings | null> | null = null;
